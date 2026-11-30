@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.DiscoverFestAutos.java.LM1_AUTOS;
+package org.firstinspires.ftc.teamcode.DiscoverFestAutos.java.Autos;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -16,7 +16,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 @Autonomous
-public class off_the_line extends OpMode {
+public class old_off_the_line extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 

@@ -1,5 +1,5 @@
 
-package org.firstinspires.ftc.teamcode.DiscoverFestAutos.java.LM1_AUTOS;
+package org.firstinspires.ftc.teamcode.DiscoverFestAutos.java.Autos;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -23,10 +23,10 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 @Autonomous(name = "LM2 Auto")
-public class LM2_MAIN_AUTO extends OpMode {
+public class OLD_MAIN_AUTO extends OpMode {
 
     private IntakeCode intake;
-    private NEW_SHOOTER_TRANSFER newShooter;
+    private OLD_SHOOTER_TRANSFER newShooter;
     private Follower follower;
     private FlowerIntake arm;
     private RedHiveTipDetector hiveDetector;
@@ -337,7 +337,7 @@ public class LM2_MAIN_AUTO extends OpMode {
 
         intake = new IntakeCode(hardwareMap);
 
-        newShooter = new NEW_SHOOTER_TRANSFER(hardwareMap);
+        newShooter = new OLD_SHOOTER_TRANSFER(hardwareMap);
 
         arm = new FlowerIntake(hardwareMap);
 

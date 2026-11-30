@@ -10,16 +10,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subSystems.FlowerIntake;
 import org.firstinspires.ftc.teamcode.subSystems.IntakeCode;
-import org.firstinspires.ftc.teamcode.subSystems.NEW_SHOOTER_TRANSFER;
+import org.firstinspires.ftc.teamcode.subSystems.OLD_SHOOTER_TRANSFER;
 import org.firstinspires.ftc.teamcode.subSystems.OpModeStorage;
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
 
-import java.util.List;
-
-@TeleOp(name = "LM3 TeleOp")
-public class LM3_Main extends OpMode {
+@TeleOp(name = "LM2 TeleOp")
+public class Old_Main extends OpMode {
 
     private static final double AIM_KP = 1.5;
     private static final double MAX_TURN_POWER = 0.7;
@@ -56,35 +51,8 @@ public class LM3_Main extends OpMode {
     private Follower follower;
     private IntakeCode intake;
     private FlowerIntake arm;
-    private NEW_SHOOTER_TRANSFER shooter;
+    private OLD_SHOOTER_TRANSFER shooter;
     private boolean armRaised = true;
-
-    // ================= LIMELIGHT CONFIGURATION =================
-
-    private static final String LIMELIGHT_NAME = "limelight";
-    private static final int LIMELIGHT_PIPELINE = 0;
-
-    // Camera mounting position (inches)
-    // Measure relative to the CENTER of the robot.
-    private static final double CAMERA_FORWARD = -2.8;
-    private static final double CAMERA_RIGHT = 0.5;
-    private static final double CAMERA_UP = 10.25;
-
-    // Camera mounting angles (degrees).
-    // These are measurements to enter in the Limelight's
-    // camera mounting configuration.
-    private static final double CAMERA_ROLL = 0.0;
-    private static final double CAMERA_PITCH = 45.0;
-    private static final double CAMERA_YAW = 180.0;
-
-    private static final boolean ENABLE_VISION_CORRECTION = true;
-
-    private Limelight3A limelight; // I think this is what it is called on the bot but we should double check the config map
-
-    private int lastDetectedTag = -1;
-    private boolean limelightConnected = false;
-
-    private String visionStatus = "INITIALIZING";
 
     private double getVelocityForDistance(double distance) {
 
@@ -117,13 +85,14 @@ public class LM3_Main extends OpMode {
             }
         }
 
-        return 1650;
+        return 1620;
     }
 
-    private double selectedHiveY = LOWER_HIVE_Y;
-
     private double getTargetHiveY(Pose pose) {
-        return selectedHiveY;
+        return Math.abs(pose.y() - LOWER_HIVE_Y)
+                < Math.abs(pose.y() - UPPER_HIVE_Y)
+                ? LOWER_HIVE_Y
+                : UPPER_HIVE_Y;
     }
 
     @Override
@@ -133,12 +102,7 @@ public class LM3_Main extends OpMode {
         follower = Constants.create(hardwareMap);
         intake = new IntakeCode(hardwareMap);
         arm = new FlowerIntake(hardwareMap);
-        shooter = new NEW_SHOOTER_TRANSFER(hardwareMap);
-        limelight = hardwareMap.get(
-                Limelight3A.class,
-                LIMELIGHT_NAME
-        );
-        limelight.pipelineSwitch(LIMELIGHT_PIPELINE);
+        shooter = new OLD_SHOOTER_TRANSFER(hardwareMap);
 
         shooter.stop().schedule();
         Scheduler.execute();
@@ -149,95 +113,22 @@ public class LM3_Main extends OpMode {
         follower.setPose(OpModeStorage.autonomousEndPose);
         follower.update();
         arm.raiseArm().schedule();
-        shooter.newServoPose(NEW_SHOOTER_TRANSFER.GATE_CLOSED_POSITION);
-        limelight.start();
+        shooter.newServoPose(OLD_SHOOTER_TRANSFER.GATE_CLOSED_POSITION);
         Scheduler.execute();
     }
 
     @Override
     public void loop() {
-
-        updateLimelight();
-
         updateDrive();
         updateIntake();
         updateArm();
         updateShooter();
-
-        telemetry.addData(
-                "Selected HIVE",
-                selectedHiveY == LOWER_HIVE_Y ? "LOWER" : "UPPER"
-        );
-
-        telemetry.addData(
-                "Last AprilTag",
-                lastDetectedTag
-        );
-
-        telemetry.addData(
-                "Vision Correction",
-                ENABLE_VISION_CORRECTION ? "ENABLED" : "DISABLED"
-        );
-
         Scheduler.execute();
-    }
-
-    private void updateLimelight() {
-
-        LLResult result = limelight.getLatestResult();
-
-        limelightConnected = result != null;
-
-        if (result == null || !result.isValid()) {
-            visionStatus = "NO VALID TARGET";
-            lastDetectedTag = -1;
-
-            telemetry.addData("Limelight", visionStatus);
-            return;
-        }
-
-        List<LLResultTypes.FiducialResult> tags =
-                result.getFiducialResults();
-
-        if (tags == null || tags.isEmpty()) {
-            visionStatus = "NO APRILTAGS";
-            lastDetectedTag = -1;
-            telemetry.addData("Limelight", visionStatus);
-            return;
-        }
-
-        lastDetectedTag = tags.get(0).getFiducialId();
-
-        visionStatus = "TAG DETECTED";
-
-        telemetry.addData("Limelight", visionStatus);
-        telemetry.addData("Detected Tags", tags.size());
-
-        for (LLResultTypes.FiducialResult tag : tags) {
-            telemetry.addData(
-                    "Tag ID",
-                    tag.getFiducialId()
-            );
-
-            telemetry.addData(
-                    "Tag Horizontal Angle",
-                    "%.2f",
-                    tag.getTargetXDegrees()
-            );
-        }
     }
 
     private void updateDrive() {
         if (gamepad1.startWasPressed()) {
             follower.setPose(LOCALIZATION_RESET_POSE);
-        }
-
-        if (gamepad1.dpadLeftWasPressed()) {
-            selectedHiveY = LOWER_HIVE_Y;
-        }
-
-        if (gamepad1.dpadRightWasPressed()) {
-            selectedHiveY = UPPER_HIVE_Y;
         }
         follower.update();
 
@@ -301,7 +192,6 @@ public class LM3_Main extends OpMode {
                 HIVE_X - shooterX,
                 targetY - shooterY
         );
-
     }
 
 
@@ -343,35 +233,6 @@ public class LM3_Main extends OpMode {
         boolean revving = gamepad2.right_trigger > SHOOTER_TRIGGER_DEADBAND;
         // Read every loop so taps made during a shot are consumed and discarded
         boolean firePressed = gamepad2.crossWasPressed();
-
-        if (firePressed) {
-
-            Pose pose = follower.pose();
-
-            double lowerTargetHeading =
-                    Math.atan2(
-                            LOWER_HIVE_Y - pose.y(),
-                            HIVE_X - pose.x()
-                    ) + Math.PI;
-
-            double upperTargetHeading =
-                    Math.atan2(
-                            UPPER_HIVE_Y - pose.y(),
-                            HIVE_X - pose.x()
-                    ) + Math.PI;
-
-            double lowerError = Math.abs(
-                    angleWrap(lowerTargetHeading - pose.heading())
-            );
-
-            double upperError = Math.abs(
-                    angleWrap(upperTargetHeading - pose.heading())
-            );
-
-            selectedHiveY = lowerError < upperError
-                    ? LOWER_HIVE_Y
-                    : UPPER_HIVE_Y;
-        }
 
         Pose pose = follower.pose();
 

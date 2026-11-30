@@ -12,7 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
-public class NEW_SHOOTER_TRANSFER {
+public class OLD_SHOOTER_TRANSFER {
     public static final double GATE_OPEN_POSITION = 0.3;
     public static final double GATE_CLOSED_POSITION = 0.5;
 
@@ -51,7 +51,7 @@ public class NEW_SHOOTER_TRANSFER {
         return shooterOn;
     }
 
-    public NEW_SHOOTER_TRANSFER(HardwareMap hw) {
+    public OLD_SHOOTER_TRANSFER(HardwareMap hw) {
         shooter1 = hw.get(DcMotorEx.class, "shooter1");
         shooter1.setDirection(DcMotorSimple.Direction.REVERSE);
         shooter2 = hw.get(DcMotorEx.class, "shooter2");
