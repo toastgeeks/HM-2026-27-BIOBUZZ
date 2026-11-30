@@ -1,0 +1,1325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="incidents">
+
+    <incident
+        id="WrongCommentType"
+        severity="warning"
+        message="This block comment looks like it was intended to be a javadoc comment">
+        <fix-replace
+            description="Replace with /**"
+            robot="true"
+            independent="true"
+            oldString="/*"
+            replacement="/**"
+            priority="0">
+            <range
+                file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMU.java"
+                startOffset="2606"
+                endOffset="3217"/>
+        </fix-replace>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMU.java"
+            line="57"
+            column="4"
+            startOffset="3144"
+            endLine="57"
+            endColumn="73"
+            endOffset="3213"/>
+    </incident>
+
+    <incident
+        id="WrongCommentType"
+        severity="warning"
+        message="This block comment looks like it was intended to be a javadoc comment">
+        <fix-replace
+            description="Replace with /**"
+            robot="true"
+            independent="true"
+            oldString="/*"
+            replacement="/**"
+            priority="0">
+            <range
+                file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorLimelight3A.java"
+                startOffset="2169"
+                endOffset="3480"/>
+        </fix-replace>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorLimelight3A.java"
+            line="50"
+            column="4"
+            startOffset="2247"
+            endLine="50"
+            endColumn="60"
+            endOffset="2303"/>
+    </incident>
+
+    <incident
+        id="WrongCommentType"
+        severity="warning"
+        message="This block comment looks like it was intended to be a javadoc comment">
+        <fix-replace
+            description="Replace with /**"
+            robot="true"
+            independent="true"
+            oldString="/*"
+            replacement="/**"
+            priority="0">
+            <range
+                file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java"
+                startOffset="2901"
+                endOffset="3422"/>
+        </fix-replace>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java"
+            line="58"
+            column="45"
+            startOffset="3126"
+            endLine="58"
+            endColumn="73"
+            endOffset="3154"/>
+    </incident>
+
+    <incident
+        id="WrongCommentType"
+        severity="warning"
+        message="This block comment looks like it was intended to be a javadoc comment">
+        <fix-replace
+            description="Replace with /**"
+            robot="true"
+            independent="true"
+            oldString="/*"
+            replacement="/**"
+            priority="0">
+            <range
+                file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRRangeSensor.java"
+                startOffset="2060"
+                endOffset="2514"/>
+        </fix-replace>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRRangeSensor.java"
+            line="46"
+            column="4"
+            startOffset="2434"
+            endLine="46"
+            endColumn="80"
+            endOffset="2510"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="229"
+            column="39"
+            startOffset="10502"
+            endLine="229"
+            endColumn="112"
+            endOffset="10575"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="230"
+            column="39"
+            startOffset="10616"
+            endLine="230"
+            endColumn="148"
+            endOffset="10725"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="231"
+            column="39"
+            startOffset="10766"
+            endLine="231"
+            endColumn="156"
+            endOffset="10883"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="232"
+            column="39"
+            startOffset="10924"
+            endLine="232"
+            endColumn="176"
+            endOffset="11061"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="234"
+            column="39"
+            startOffset="11127"
+            endLine="234"
+            endColumn="92"
+            endOffset="11180"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="235"
+            column="39"
+            startOffset="11221"
+            endLine="235"
+            endColumn="125"
+            endOffset="11307"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="240"
+            column="35"
+            startOffset="11578"
+            endLine="240"
+            endColumn="106"
+            endOffset="11649"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="241"
+            column="35"
+            startOffset="11686"
+            endLine="241"
+            endColumn="144"
+            endOffset="11795"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="242"
+            column="35"
+            startOffset="11832"
+            endLine="242"
+            endColumn="152"
+            endOffset="11949"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java"
+            line="243"
+            column="35"
+            startOffset="11986"
+            endLine="243"
+            endColumn="172"
+            endOffset="12123"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="153"
+            column="39"
+            startOffset="6628"
+            endLine="153"
+            endColumn="112"
+            endOffset="6701"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="154"
+            column="39"
+            startOffset="6742"
+            endLine="154"
+            endColumn="148"
+            endOffset="6851"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="155"
+            column="39"
+            startOffset="6892"
+            endLine="155"
+            endColumn="156"
+            endOffset="7009"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="156"
+            column="39"
+            startOffset="7050"
+            endLine="156"
+            endColumn="176"
+            endOffset="7187"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="158"
+            column="39"
+            startOffset="7253"
+            endLine="158"
+            endColumn="92"
+            endOffset="7306"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="159"
+            column="39"
+            startOffset="7347"
+            endLine="159"
+            endColumn="125"
+            endOffset="7433"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="164"
+            column="35"
+            startOffset="7705"
+            endLine="164"
+            endColumn="106"
+            endOffset="7776"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="165"
+            column="35"
+            startOffset="7813"
+            endLine="165"
+            endColumn="144"
+            endOffset="7922"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="166"
+            column="35"
+            startOffset="7959"
+            endLine="166"
+            endColumn="152"
+            endOffset="8076"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java"
+            line="167"
+            column="35"
+            startOffset="8113"
+            endLine="167"
+            endColumn="172"
+            endOffset="8250"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java"
+            line="255"
+            column="39"
+            startOffset="12057"
+            endLine="255"
+            endColumn="112"
+            endOffset="12130"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java"
+            line="256"
+            column="39"
+            startOffset="12171"
+            endLine="259"
+            endColumn="65"
+            endOffset="12418"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java"
+            line="260"
+            column="39"
+            startOffset="12459"
+            endLine="263"
+            endColumn="92"
+            endOffset="12789"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java"
+            line="265"
+            column="39"
+            startOffset="12855"
+            endLine="265"
+            endColumn="92"
+            endOffset="12908"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java"
+            line="266"
+            column="39"
+            startOffset="12949"
+            endLine="266"
+            endColumn="125"
+            endOffset="13035"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="162"
+            column="39"
+            startOffset="6306"
+            endLine="162"
+            endColumn="112"
+            endOffset="6379"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="163"
+            column="39"
+            startOffset="6420"
+            endLine="163"
+            endColumn="148"
+            endOffset="6529"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="164"
+            column="39"
+            startOffset="6570"
+            endLine="164"
+            endColumn="156"
+            endOffset="6687"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="165"
+            column="39"
+            startOffset="6728"
+            endLine="165"
+            endColumn="176"
+            endOffset="6865"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="167"
+            column="39"
+            startOffset="6931"
+            endLine="167"
+            endColumn="92"
+            endOffset="6984"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="168"
+            column="39"
+            startOffset="7025"
+            endLine="168"
+            endColumn="125"
+            endOffset="7111"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="173"
+            column="35"
+            startOffset="7383"
+            endLine="173"
+            endColumn="106"
+            endOffset="7454"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="174"
+            column="35"
+            startOffset="7491"
+            endLine="174"
+            endColumn="144"
+            endOffset="7600"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="175"
+            column="35"
+            startOffset="7637"
+            endLine="175"
+            endColumn="152"
+            endOffset="7754"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java"
+            line="176"
+            column="35"
+            startOffset="7791"
+            endLine="176"
+            endColumn="172"
+            endOffset="7928"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadTouchpad.java"
+            line="58"
+            column="35"
+            startOffset="2360"
+            endLine="58"
+            endColumn="139"
+            endOffset="2464"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadTouchpad.java"
+            line="65"
+            column="35"
+            startOffset="2670"
+            endLine="65"
+            endColumn="139"
+            endOffset="2774"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Circle.java"
+            line="237"
+            column="35"
+            startOffset="14378"
+            endLine="238"
+            endColumn="124"
+            endOffset="14547"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Rectangle.java"
+            line="209"
+            column="35"
+            startOffset="12114"
+            endLine="211"
+            endColumn="88"
+            endOffset="12362"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorSensor.java"
+            line="147"
+            column="31"
+            startOffset="8102"
+            endLine="148"
+            endColumn="89"
+            endOffset="8229"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorSensor.java"
+            line="149"
+            column="31"
+            startOffset="8262"
+            endLine="150"
+            endColumn="89"
+            endOffset="8389"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorSensor.java"
+            line="151"
+            column="31"
+            startOffset="8422"
+            endLine="152"
+            endColumn="95"
+            endOffset="8555"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java"
+            line="72"
+            column="40"
+            startOffset="3253"
+            endLine="72"
+            endColumn="110"
+            endOffset="3323"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java"
+            line="73"
+            column="40"
+            startOffset="3365"
+            endLine="73"
+            endColumn="110"
+            endOffset="3435"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java"
+            line="74"
+            column="40"
+            startOffset="3477"
+            endLine="74"
+            endColumn="112"
+            endOffset="3549"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java"
+            line="75"
+            column="40"
+            startOffset="3591"
+            endLine="75"
+            endColumn="112"
+            endOffset="3663"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorKLNavxMicro.java"
+            line="118"
+            column="16"
+            startOffset="6157"
+            endLine="118"
+            endColumn="43"
+            endOffset="6184"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorKLNavxMicro.java"
+            line="126"
+            column="16"
+            startOffset="6393"
+            endLine="126"
+            endColumn="75"
+            endOffset="6452"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java"
+            line="149"
+            column="12"
+            startOffset="7232"
+            endLine="149"
+            endColumn="41"
+            endOffset="7261"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java"
+            line="153"
+            column="12"
+            startOffset="7313"
+            endLine="153"
+            endColumn="39"
+            endOffset="7340"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java"
+            line="157"
+            column="12"
+            startOffset="7393"
+            endLine="157"
+            endColumn="39"
+            endOffset="7420"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadLocalization.java"
+            line="213"
+            column="31"
+            startOffset="10277"
+            endLine="213"
+            endColumn="103"
+            endOffset="10349"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java"
+            line="74"
+            column="40"
+            startOffset="3373"
+            endLine="74"
+            endColumn="110"
+            endOffset="3443"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java"
+            line="75"
+            column="40"
+            startOffset="3485"
+            endLine="75"
+            endColumn="110"
+            endOffset="3555"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java"
+            line="76"
+            column="40"
+            startOffset="3597"
+            endLine="76"
+            endColumn="112"
+            endOffset="3669"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java"
+            line="77"
+            column="40"
+            startOffset="3711"
+            endLine="77"
+            endColumn="112"
+            endOffset="3783"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorSparkFunOTOS.java"
+            line="152"
+            column="27"
+            startOffset="7598"
+            endLine="152"
+            endColumn="107"
+            endOffset="7678"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorSparkFunOTOS.java"
+            line="153"
+            column="27"
+            startOffset="7707"
+            endLine="153"
+            endColumn="107"
+            endOffset="7787"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java"
+            line="133"
+            column="21"
+            startOffset="6324"
+            endLine="133"
+            endColumn="61"
+            endOffset="6364"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java"
+            line="143"
+            column="21"
+            startOffset="6753"
+            endLine="143"
+            endColumn="63"
+            endOffset="6795"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java"
+            line="155"
+            column="21"
+            startOffset="7333"
+            endLine="155"
+            endColumn="65"
+            endOffset="7377"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java"
+            line="161"
+            column="21"
+            startOffset="7611"
+            endLine="161"
+            endColumn="65"
+            endOffset="7655"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java"
+            line="167"
+            column="21"
+            startOffset="7898"
+            endLine="167"
+            endColumn="70"
+            endOffset="7947"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java"
+            line="687"
+            column="24"
+            startOffset="25557"
+            endLine="687"
+            endColumn="100"
+            endOffset="25633"/>
+    </incident>
+
+    <incident
+        id="SdCardPath"
+        severity="warning"
+        message="Do not hardcode &quot;/sdcard/&quot;; use `Environment.getExternalStorageDirectory().getPath()` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsOnBotJava.java"
+            line="69"
+            column="40"
+            startOffset="3825"
+            endLine="69"
+            endColumn="49"
+            endOffset="3834"/>
+    </incident>
+
+    <incident
+        id="SdCardPath"
+        severity="warning"
+        message="Do not hardcode &quot;/sdcard/&quot;; use `Environment.getExternalStorageDirectory().getPath()` instead">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsOnBotJava.java"
+            line="70"
+            column="40"
+            startOffset="3902"
+            endLine="70"
+            endColumn="49"
+            endOffset="3911"/>
+    </incident>
+
+    <incident
+        id="RedundantLabel"
+        severity="warning"
+        message="Redundant label can be removed">
+        <fix-attribute
+            description="Delete label"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="label"/>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="26"
+            column="15"
+            startOffset="1087"
+            endLine="26"
+            endColumn="47"
+            endOffset="1119"/>
+    </incident>
+
+    <incident
+        id="RedundantLabel"
+        severity="warning"
+        message="Redundant label can be removed">
+        <fix-attribute
+            description="Delete label"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="label"/>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="40"
+            column="7"
+            startOffset="1587"
+            endLine="40"
+            endColumn="39"
+            endOffset="1619"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libEasyOpenCV.so` (from `org.openftc:easyopencv:1.7.3`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/c7d9939f817329a41b251b1debcc866e/workspace/transformed/easyopencv-1.7.3/jni/arm64-v8a/libEasyOpenCV.so"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libRobotCore.so` (from `org.firstinspires.ftc:RobotCore:12.0.0`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/eaebef3b76c7a936b6670ece7b5222a6/workspace/transformed/RobotCore-12.0.0/jni/arm64-v8a/libRobotCore.so"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libapriltag.so` (from `org.openftc:apriltag:2.1.0`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/f1b3d42e5abfbc6f005b8af388b6ac70/workspace/transformed/apriltag-2.1.0/jni/arm64-v8a/libapriltag.so"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libc++_shared.so` (from `org.openftc:opencv-repackaged-bundled-dylibs:4.10.0-A`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/f963acdc53ac3e3991ef2a15210419ab/workspace/transformed/opencv-repackaged-bundled-dylibs-4.10.0-A/jni/arm64-v8a/libc++_shared.so"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios.">
+        <show-url
+            description="Show https://developer.android.com/adaptive-apps"
+            url="https://developer.android.com/adaptive-apps"/>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="24"
+            column="15"
+            startOffset="973"
+            endLine="24"
+            endColumn="51"
+            endOffset="1009"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios.">
+        <show-url
+            description="Show https://developer.android.com/adaptive-apps"
+            url="https://developer.android.com/adaptive-apps"/>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="38"
+            column="7"
+            startOffset="1489"
+            endLine="38"
+            endColumn="43"
+            endOffset="1525"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsASJava.java"
+            line="88"
+            column="67"
+            startOffset="4317"
+            endLine="88"
+            endColumn="80"
+            endOffset="4330"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsASJava.java"
+            line="89"
+            column="67"
+            startOffset="4456"
+            endLine="89"
+            endColumn="80"
+            endOffset="4469"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsSKYSTONE.java"
+            line="95"
+            column="53"
+            startOffset="4699"
+            endLine="95"
+            endColumn="66"
+            endOffset="4712"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorColor.java"
+            line="97"
+            column="66"
+            startOffset="5638"
+            endLine="97"
+            endColumn="79"
+            endOffset="5651"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRColor.java"
+            line="71"
+            column="66"
+            startOffset="3160"
+            endLine="71"
+            endColumn="79"
+            endOffset="3173"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 24">
+        <fix-data conditional="true"/>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/internal/FtcRobotControllerActivity.java"
+            line="599"
+            column="11"
+            startOffset="25105"
+            endLine="599"
+            endColumn="86"
+            endOffset="25180"/>
+    </incident>
+
+    <incident
+        id="IconMissingDensityFolder"
+        severity="warning"
+        message="Missing density variation folders in `src\main\res`: drawable-hdpi, drawable-mdpi, drawable-xxhdpi">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*resDir*0}"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="Custom view ``LinearLayout`` has `setOnTouchListener` called on it but does not override `performClick`">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/internal/FtcRobotControllerActivity.java"
+            line="433"
+            column="5"
+            startOffset="19021"
+            endLine="439"
+            endColumn="7"
+            endOffset="19231"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="`onTouch` should call `View#performClick` when a click is detected">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*javaDir*0}/org/firstinspires/ftc/robotcontroller/internal/FtcRobotControllerActivity.java"
+            line="435"
+            column="22"
+            startOffset="19125"
+            endLine="435"
+            endColumn="29"
+            endOffset="19132"/>
+    </incident>
+
+    <incident
+        id="ContentDescription"
+        severity="warning"
+        message="Missing `contentDescription` attribute on image">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set contentDescription"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="contentDescription"
+                value="TODO"
+                point="4"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAccessibility=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAccessibility"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_ftc_controller.xml"
+            line="51"
+            column="6"
+            startOffset="2442"
+            endLine="51"
+            endColumn="15"
+            endOffset="2451"/>
+    </incident>
+
+    <incident
+        id="ContentDescription"
+        severity="warning"
+        message="Missing `contentDescription` attribute on image">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set contentDescription"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="contentDescription"
+                value="TODO"
+                point="4"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAccessibility=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAccessibility"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_ftc_controller.xml"
+            line="69"
+            column="6"
+            startOffset="3072"
+            endLine="69"
+            endColumn="17"
+            endOffset="3083"/>
+    </incident>
+
+    <incident
+        id="RelativeOverlap"
+        severity="warning"
+        message="`@id/textDeviceName` can overlap `@id/menu_buttons` if @id/textDeviceName grows due to localized text expansion">
+        <location
+            file="${:FtcRobotController*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_ftc_controller.xml"
+            line="59"
+            column="6"
+            startOffset="2709"
+            endLine="59"
+            endColumn="14"
+            endOffset="2717"/>
+    </incident>
+
+</incidents>

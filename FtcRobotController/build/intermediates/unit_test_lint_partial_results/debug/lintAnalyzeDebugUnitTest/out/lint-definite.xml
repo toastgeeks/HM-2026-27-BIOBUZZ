@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="incidents">
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libEasyOpenCV.so` (from `org.openftc:easyopencv:1.7.3`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/c7d9939f817329a41b251b1debcc866e/workspace/transformed/easyopencv-1.7.3/jni/arm64-v8a/libEasyOpenCV.so"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libRobotCore.so` (from `org.firstinspires.ftc:RobotCore:12.0.0`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/eaebef3b76c7a936b6670ece7b5222a6/workspace/transformed/RobotCore-12.0.0/jni/arm64-v8a/libRobotCore.so"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libapriltag.so` (from `org.openftc:apriltag:2.1.0`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/f1b3d42e5abfbc6f005b8af388b6ac70/workspace/transformed/apriltag-2.1.0/jni/arm64-v8a/libapriltag.so"/>
+    </incident>
+
+    <incident
+        id="Aligned16KB"
+        severity="warning"
+        message="The native library `arm64-v8a/libc++_shared.so` (from `org.openftc:opencv-repackaged-bundled-dylibs:4.10.0-A`) is not 16 KB aligned">
+        <location
+            file="$GRADLE_USER_HOME/caches/9.1.0/transforms/f963acdc53ac3e3991ef2a15210419ab/workspace/transformed/opencv-repackaged-bundled-dylibs-4.10.0-A/jni/arm64-v8a/libc++_shared.so"/>
+    </incident>
+
+</incidents>

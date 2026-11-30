@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "org.firstinspires.ftc.teamcode.TeamCode-mergeDebugResources-16:/values-v14/values-v14.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\natha\\.gradle\\caches\\9.1.0\\transforms\\eaebef3b76c7a936b6670ece7b5222a6\\workspace\\transformed\\RobotCore-12.0.0\\res\\values-v14\\values-v14.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "152"
+                    }
+                }
+            ]
+        }
+    ]
+}
