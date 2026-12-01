@@ -32,7 +32,7 @@ public class OLD_EXPERIMENTAL_AUTO extends OpMode {
     private IntakeCode intake;
     private OLD_SHOOTER_TRANSFER newShooter;
     private Follower follower;
-    private FlowerIntake arm;    private RedHiveTipDetector hiveDetector;
+    private FlowerIntake arm;
 
     // =========================================================
     // PRE-START OPTIONS
@@ -663,9 +663,6 @@ public class OLD_EXPERIMENTAL_AUTO extends OpMode {
         intake = new IntakeCode(hardwareMap);
         newShooter = new OLD_SHOOTER_TRANSFER(hardwareMap);
         arm = new FlowerIntake(hardwareMap);
-
-        hiveDetector = new RedHiveTipDetector();
-        hiveDetector.init(hardwareMap);
 
         newShooter.closeGate().schedule();
         arm.raiseArm().schedule();
