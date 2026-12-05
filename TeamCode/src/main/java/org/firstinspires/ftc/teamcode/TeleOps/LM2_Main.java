@@ -29,7 +29,7 @@ public class LM2_Main extends OpMode {
     private static final double MANUAL_TRANSFER_POWER = 0.5;
     private static final double FIRE_TRANSFER_TIME_MS = 1000;
     private static final double VELOCITY_STEP = 10;
-    private static final double AUTO_AIM_VELOCITY_MULTIPLIER = 0.97;
+    private static double AUTO_AIM_VELOCITY_MULTIPLIER = 0.97;
     private static final Pose LOCALIZATION_RESET_POSE =
             new Pose(10.5, 10.5, Math.toRadians(90));
 
@@ -296,6 +296,14 @@ public class LM2_Main extends OpMode {
             manualVelocityOffset -= VELOCITY_STEP;
         }
 
+        if (gamepad2.dpadLeftWasPressed()) {
+            AUTO_AIM_VELOCITY_MULTIPLIER += 0.01;
+        }
+
+        if (gamepad2.dpadRightWasPressed()) {
+            AUTO_AIM_VELOCITY_MULTIPLIER -= 0.01;
+        }
+
         boolean ready = shooter.isShooterReady();
         if (ready) {
             gamepad2.rumble(1.0, 1.0, 100);
@@ -312,6 +320,7 @@ public class LM2_Main extends OpMode {
         telemetry.addData("Servo Position", shooter.getServoPose());
         telemetry.addData("Shooter1 Speed", shooter.getShooterVelocity());
         telemetry.addData("Shooter2 Speed", shooter.getShooter2Velocity());
+        telemetry.addData("Auto Aim Multiplier (use d-pad left/right buttons to adjust)", AUTO_AIM_VELOCITY_MULTIPLIER);
     }
 
     private double angleWrap(double angle) {
