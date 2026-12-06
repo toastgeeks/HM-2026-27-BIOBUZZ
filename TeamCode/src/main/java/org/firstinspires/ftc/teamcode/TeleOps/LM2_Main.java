@@ -297,11 +297,11 @@ public class LM2_Main extends OpMode {
         }
 
         if (gamepad2.dpadLeftWasPressed()) {
-            AUTO_AIM_VELOCITY_MULTIPLIER += 0.01;
+            AUTO_AIM_VELOCITY_MULTIPLIER -= 0.01;
         }
 
         if (gamepad2.dpadRightWasPressed()) {
-            AUTO_AIM_VELOCITY_MULTIPLIER -= 0.01;
+            AUTO_AIM_VELOCITY_MULTIPLIER += 0.01;
         }
 
         boolean ready = shooter.isShooterReady();
