@@ -16,6 +16,7 @@ import com.skeletonarmy.marrow.prompts.*;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subSystems.*;
+import org.firstinspires.ftc.teamcode.subSystems.Misc.Alliance;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
@@ -29,16 +30,10 @@ public class OLD_MAIN_AUTO extends OpMode {
     private OLD_SHOOTER_TRANSFER newShooter;
     private Follower follower;
     private FlowerIntake arm;
-    private RedHiveTipDetector hiveDetector;
 
     // ==============================
     // MARROW PROMPTER CONFIGURATION
     // ==============================
-
-    private enum Alliance {
-        RED,
-        BLUE
-    }
 
     private enum ParkLocation {
         LEFT,
@@ -86,6 +81,7 @@ public class OLD_MAIN_AUTO extends OpMode {
                 .onComplete(() -> {
 
                     selectedAlliance = prompter.get("alliance");
+                    OpModeStorage.autonomousAlliance = selectedAlliance;
                     delaySeconds = prompter.get("delay");
                     selectedPark = prompter.get("park");
 
@@ -340,9 +336,6 @@ public class OLD_MAIN_AUTO extends OpMode {
         newShooter = new OLD_SHOOTER_TRANSFER(hardwareMap);
 
         arm = new FlowerIntake(hardwareMap);
-
-        hiveDetector = new RedHiveTipDetector();
-        hiveDetector.init(hardwareMap);
 
         newShooter.closeGate().schedule();
         arm.raiseArm().schedule();
