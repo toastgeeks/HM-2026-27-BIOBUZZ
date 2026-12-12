@@ -81,7 +81,10 @@ public class OLD_MAIN_AUTO extends OpMode {
                 .onComplete(() -> {
 
                     selectedAlliance = prompter.get("alliance");
+
                     OpModeStorage.autonomousAlliance = selectedAlliance;
+                    OpModeStorage.autonomousAllianceSelected = true;
+
                     delaySeconds = prompter.get("delay");
                     selectedPark = prompter.get("park");
 
@@ -341,6 +344,8 @@ public class OLD_MAIN_AUTO extends OpMode {
         arm.raiseArm().schedule();
 
         newShooter.stop();
+
+        OpModeStorage.autonomousAllianceSelected = false;
 
         setupPrompter();
 
