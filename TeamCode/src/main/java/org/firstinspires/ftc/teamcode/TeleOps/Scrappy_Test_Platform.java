@@ -37,6 +37,20 @@ public class Scrappy_Test_Platform extends OpMode {
     PolygonZone blueParkingZoneSideShootZone = new PolygonZone(new Point(70, 16), 142, 32);
     private final PolygonZone blueSideLaunchZone = new PolygonZone(new Point(48, 0), new Point(72, 24), new Point(96, 0));
     private final PolygonZone robotZone = new PolygonZone(18, 18);
+    // Start revving when this close to the shooting zone
+    private static final double AUTO_REV_DISTANCE = 24.0;
+
+    // Maximum heading error allowed before firing
+    private static final double AUTO_AIM_TOLERANCE_DEGREES = 2.0;
+
+    // Automatic shooting state
+    private boolean inShootingZone = false;
+    private boolean shouldAutoRev = false;
+    private boolean autoAimAligned = false;
+    private boolean autoShotTriggered = false;
+
+    private double distanceToShootZone = 0;
+
     private static final Pose LOCALIZATION_RESET_POSE =
             new Pose(10.5, 10.5, Math.toRadians(90));
 
@@ -98,6 +112,43 @@ public class Scrappy_Test_Platform extends OpMode {
         return 1620;
     }
 
+    private PolygonZone getAllianceShootingZone() {
+
+        if (OpModeStorage.autonomousAlliance == Alliance.RED) {
+            return redParkingZoneSideShootZone;
+        } else {
+            return blueParkingZoneSideShootZone;
+        }
+    }
+
+    private void updateZoneState(Pose pose) {
+
+        PolygonZone shootingZone = getAllianceShootingZone();
+
+        // Update robot zone to match localization
+        robotZone.setPosition(pose.x(), pose.y());
+        robotZone.setRotation(pose.heading());
+
+        // Check if robot is inside the shooting zone
+        inShootingZone = robotZone.isInside(shootingZone);
+
+        // Distance between robot and shooting zone
+        distanceToShootZone = robotZone.distanceTo(shootingZone);
+
+        // Start revving within the approach distance
+        shouldAutoRev = inShootingZone ||
+                distanceToShootZone <= AUTO_REV_DISTANCE;
+
+        // Reset automatic shot permission after leaving
+        if (!inShootingZone) {
+            autoShotTriggered = false;
+        }
+
+        telemetry.addData("In Shooting Zone", inShootingZone);
+        telemetry.addData("Distance To Zone", "%.1f", distanceToShootZone);
+        telemetry.addData("Auto Rev", shouldAutoRev);
+    }
+
     private double getTargetHiveY(Pose pose) {
         double lowerHiveY;
         double upperHiveY;
@@ -118,6 +169,22 @@ public class Scrappy_Test_Platform extends OpMode {
         return OpModeStorage.autonomousAlliance == Alliance.RED
                 ? RED_HIVE_X
                 : BLUE_HIVE_X;
+    }
+
+    private double getAimHeadingError(Pose pose) {
+
+        double targetY = getTargetHiveY(pose);
+        double targetX = getTargetHiveX();
+
+        double vx = follower.velocity().vx;
+        double vy = follower.velocity().vy;
+
+        double leadX = targetX - pose.x() - vx * SHOT_FLIGHT_TIME;
+        double leadY = targetY - pose.y() - vy * SHOT_FLIGHT_TIME;
+
+        double targetHeading = Math.atan2(leadY, leadX) + Math.PI;
+
+        return angleWrap(targetHeading - pose.heading());
     }
 
     @Override
@@ -159,18 +226,36 @@ public class Scrappy_Test_Platform extends OpMode {
 
         Pose pose = follower.pose();
 
-        // Check if auto aim is being used
+        // Update zone detection
+        updateZoneState(pose);
+
+        // Automatic aim inside shooting zone,
+        // or manual auto aim with right bumper
+        boolean autoAimActive = inShootingZone || gamepad1.right_bumper;
+
         if (gamepad1.right_bumper) {
             lastAutoAimTime = System.currentTimeMillis();
         }
 
         double turnPower;
 
-        if (gamepad1.right_bumper) {
+        if (autoAimActive) {
             turnPower = calculateAimPower(pose);
         } else {
             turnPower = -gamepad1.right_stick_x;
         }
+
+        // Check whether robot is accurately aimed
+        double headingError = getAimHeadingError(pose);
+
+        autoAimAligned =
+                Math.abs(Math.toDegrees(headingError))
+                        <= AUTO_AIM_TOLERANCE_DEGREES;
+
+        telemetry.addData("Auto Aim Active", autoAimActive);
+        telemetry.addData("Aim Error", "%.2f degrees",
+                Math.toDegrees(headingError));
+        telemetry.addData("Aim Aligned", autoAimAligned);
 
         if (!gamepad1.right_bumper) {
             telemetry.addLine("AUTO AIM: OFF");
@@ -191,22 +276,17 @@ public class Scrappy_Test_Platform extends OpMode {
     }
 
     private double calculateAimPower(Pose pose) {
-        double targetY = getTargetHiveY(pose);
-        double targetX = getTargetHiveX();
 
-        double vx = follower.velocity().vx;
-        double vy = follower.velocity().vy;
-        double leadX = targetX - pose.x() - vx * SHOT_FLIGHT_TIME;
-        double leadY = targetY - pose.y() - vy * SHOT_FLIGHT_TIME;
-        double targetHeading = Math.atan2(leadY, leadX) + Math.PI;
-        double headingError = angleWrap(targetHeading - pose.heading());
+        double headingError = getAimHeadingError(pose);
 
         telemetry.addLine("AUTO AIM: ON");
         telemetry.addData("Alliance", OpModeStorage.autonomousAlliance);
-        telemetry.addData("Target Hive", "(%.1f, %.1f)", targetX, targetY);
-        telemetry.addData("Heading Error", "%.1f degrees", Math.toDegrees(headingError));
 
-        return clip(headingError * AIM_KP, -MAX_TURN_POWER, MAX_TURN_POWER);
+        return clip(
+                headingError * AIM_KP,
+                -MAX_TURN_POWER,
+                MAX_TURN_POWER
+        );
     }
 
     private double getShootingDistance(Pose pose) {
@@ -263,62 +343,63 @@ public class Scrappy_Test_Platform extends OpMode {
 
 
     private void updateShooter() {
+
         boolean firing = shooter.isFiring();
-        boolean revving = gamepad2.right_trigger > SHOOTER_TRIGGER_DEADBAND;
-        // Read every loop so taps made during a shot are consumed and discarded
+
+        // Driver holds right trigger to enable automatic shooting
+        boolean autoShootEnabled =
+                gamepad1.right_trigger > SHOOTER_TRIGGER_DEADBAND;
+
+        // Manual controls
+        boolean manualRev =
+                gamepad2.right_trigger > SHOOTER_TRIGGER_DEADBAND;
+
         boolean firePressed = gamepad2.crossWasPressed();
+        // Driver can re-enable automatic firing
+        // while remaining inside the shooting zone
+        if (gamepad1.circleWasPressed() && inShootingZone) {
+            autoShotTriggered = false;
+        }
 
         Pose pose = follower.pose();
 
+        // Calculate distance and automatic flywheel velocity
         double distance = getShootingDistance(pose);
-
         double automaticVelocity = getVelocityForDistance(distance);
 
-        // Check whether auto aim is currently active or was active within the last 5 seconds
-        long currentTime = System.currentTimeMillis();
+        // Automatically use distance-based velocity when approaching
+        double baseVelocity = shouldAutoRev
+                ? automaticVelocity
+                : 1620;
 
-        boolean autoAimRecentlyUsed =
-                currentTime - lastAutoAimTime <= AUTO_AIM_VELOCITY_HOLD_MS;
-
-        // Choose the flywheel velocity
-        double baseVelocity;
-
-        if (autoAimRecentlyUsed) {
-            baseVelocity = automaticVelocity;
-        } else {
-            baseVelocity = 1620;
-        }
-
-        // Apply manual velocity adjustment
         double finalVelocity = baseVelocity + manualVelocityOffset;
 
-        // Set shooter velocity
         shooter.setTargetVelocity(finalVelocity);
 
-        telemetry.addData("Shooting Distance", "%.1f inches", distance);
-        telemetry.addData("Automatic Velocity", "%.0f", automaticVelocity);
-        telemetry.addData("Manual Offset", "%.0f", manualVelocityOffset);
+        // Rev if approaching the zone or manually requested
+        boolean revving = shouldAutoRev || manualRev;
 
         if (!firing) {
-            (gamepad2.square ? shooter.openGate() : shooter.closeGate()).schedule();
 
             if (revving != shooter.isShooterOn()) {
-                (revving ? shooter.rev() : shooter.stop()).schedule();
+                (revving ? shooter.rev() : shooter.stopRev()).schedule();
             }
 
+            // Manual gate control
+            (gamepad2.square
+                    ? shooter.openGate()
+                    : shooter.closeGate()).schedule();
+
+            // Manual transfer control
             if (gamepad2.left_trigger > SHOOTER_TRIGGER_DEADBAND) {
                 shooter.transfer(MANUAL_TRANSFER_POWER).schedule();
-                telemetry.addLine("Transfer Active");
             } else {
                 shooter.transferStop().schedule();
-                telemetry.addLine("Transfer Inactive");
             }
 
-            if (firePressed) {
-                shooter.fire(FIRE_TRANSFER_TIME_MS).schedule();
-            }
         }
 
+        // Manual velocity adjustments
         if (gamepad2.dpadUpWasPressed()) {
             manualVelocityOffset += VELOCITY_STEP;
         }
@@ -327,22 +408,60 @@ public class Scrappy_Test_Platform extends OpMode {
             manualVelocityOffset -= VELOCITY_STEP;
         }
 
+        // Check flywheel readiness
         boolean ready = shooter.isShooterReady();
+
+        // Automatic firing conditions
+        boolean automaticFire =
+                autoShootEnabled &&
+                        inShootingZone &&
+                        autoAimAligned &&
+                        ready &&
+                        !firing &&
+                        !autoShotTriggered;
+
+        if (!firing) {
+
+            if (automaticFire) {
+
+                telemetry.addLine("AUTO FIRE!");
+
+                // Prevent another automatic shot this zone entry
+                autoShotTriggered = true;
+
+                shooter.fire(FIRE_TRANSFER_TIME_MS).schedule();
+
+            } else if (firePressed) {
+
+                // Preserve manual firing
+                shooter.fire(FIRE_TRANSFER_TIME_MS).schedule();
+            }
+        }
+
+        // Controller feedback
         if (ready) {
             gamepad2.rumble(1.0, 1.0, 100);
         } else {
             gamepad2.stopRumble();
         }
 
-        telemetry.addLine(revving ? "Flywheel Active" : "Flywheel Inactive");
-        String shooterStatus = ready
-                ? "READY!"
-                : shooter.isShooterOn() ? "SPINNING UP" : "OFF";
-        telemetry.addData("Shooter Ready", shooterStatus);
-        telemetry.addData("Target Velocity", shooter.getTargetVelocity());
-        telemetry.addData("Servo Position", shooter.getServoPose());
+        // Telemetry
+        telemetry.addLine(revving
+                ? "Flywheel Active"
+                : "Flywheel Inactive");
+
+        telemetry.addData("Shooting Distance", "%.1f", distance);
+        telemetry.addData("Automatic Velocity", "%.0f", automaticVelocity);
+        telemetry.addData("Final Velocity", "%.0f", finalVelocity);
+        telemetry.addData("Manual Offset", "%.0f", manualVelocityOffset);
+
+        telemetry.addData("Shooter Ready", ready);
+        telemetry.addData("Shooter Firing", firing);
+        telemetry.addData("Auto Shot Triggered", autoShotTriggered);
+
         telemetry.addData("Shooter1 Speed", shooter.getShooterVelocity());
         telemetry.addData("Shooter2 Speed", shooter.getShooter2Velocity());
+        telemetry.addData("Alliance", Alliance.values());
     }
 
     private double angleWrap(double angle) {
