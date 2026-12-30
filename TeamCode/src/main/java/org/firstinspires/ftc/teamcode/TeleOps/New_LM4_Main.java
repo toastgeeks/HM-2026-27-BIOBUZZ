@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subSystems.Field.Hive;
 import org.firstinspires.ftc.teamcode.subSystems.Misc.Alliance;
 import com.skeletonarmy.marrow.prompts.*;
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 
 @TeleOp(name = "LM4 TeleOp")
@@ -167,7 +167,7 @@ public class New_LM4_Main extends OpMode {
         turret = new TurretClass(
                 hardwareMap.get(CRServo.class, "leftTurret"),
                 hardwareMap.get(CRServo.class, "rightTurret"),
-                hardwareMap.get(DcMotorEx.class, "turretEncoder"),
+                hardwareMap.get(AnalogInput.class, "turretEncoder"),
                 hardwareMap.get(DigitalChannel.class, "turretLimit"),
                 shooter
         );
